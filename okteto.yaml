@@ -1,0 +1,13 @@
+deploy:
+  commands:
+    - name: Print preview env variable
+      command: echo "OKTETO_IS_PREVIEW_ENVIRONMENT=${OKTETO_IS_PREVIEW_ENVIRONMENT}"
+    - name: Test conditional
+      command: |
+        if [ "${OKTETO_IS_PREVIEW_ENVIRONMENT}" = "true" ]; then
+          echo "Running in a preview environment - would skip redis"
+        else
+          echo "Not a preview environment - would deploy redis"
+        fi
+  compose:
+    file: docker-compose.yaml
